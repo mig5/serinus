@@ -1,0 +1,15 @@
+{{ define "main" }}
+<article class="prose">
+  <p class="kicker">{{ .Section }}</p>
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  <ul class="cards">
+    {{ range .Pages.ByWeight }}
+    <li class="card">
+      <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      {{ with .Description }}<p>{{ . }}</p>{{ end }}
+    </li>
+    {{ end }}
+  </ul>
+</article>
+{{ end }}

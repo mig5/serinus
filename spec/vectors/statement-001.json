@@ -1,0 +1,53 @@
+{
+  "schema": "serinus/statement/1",
+  "hash_algorithm": "sha-256",
+  "org": {
+    "id": "example",
+    "name": "Example Org",
+    "domain": "example.org",
+    "root_fp": "sha256:8068ff189153eb6c1e07efed5a4b92462433a6cc1fa787ed0212ce01bef056f0"
+  },
+  "key": {
+    "id": "sha256:8e915de7a9d4f6460de797028bb46e74c86a6eedd383a71ceb07738bcaf004cc",
+    "role": "epoch",
+    "epoch": 1
+  },
+  "sequence": 1,
+  "previous": null,
+  "issued_at": "2026-12-03T00:12:28.93Z",
+  "cadence": {
+    "period_seconds": 2592000,
+    "deadline": "2027-01-02T00:12:28.93Z",
+    "grace_seconds": 259200
+  },
+  "state": "normal",
+  "assertions": {
+    "no_backdoor": true,
+    "no_key_disclosure": true,
+    "no_secret_order": true
+  },
+  "freshness": {
+    "drand": {
+      "chain": "52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971",
+      "round": 34484460,
+      "randomness": "01d0231160009f5e62af036a0b2c99daf0165cf61620e66f8ca2a32c9731e55c",
+      "signature": "aba6836d63bdf4d2956c8c717a6bc72d24805b7fec2de4d099e933e7af863f7678439f7a37bea463fc65cd9a89551f92"
+    },
+    "bitcoin": [
+      {
+        "height": 978544,
+        "hash": "00000000000000000001babf58aa418c14918906650b8eee092af3ab1aad634d",
+        "source": "https://mempool.space"
+      },
+      {
+        "height": 978544,
+        "hash": "00000000000000000001babf58aa418c14918906650b8eee092af3ab1aad634d",
+        "source": "https://blockstream.info"
+      }
+    ],
+    "challenge": "772d5306cea1b2dec53ec76dfd8af612ae15d1c2a69a5a1a7df8dcbe77fd8fac"
+  },
+  "coercion": {
+    "policy_hash": ""
+  }
+}

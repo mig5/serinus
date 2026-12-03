@@ -1,0 +1,45 @@
+services:
+  core:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.core
+    command: ["log", "serve", "--dir", "/data/log", "--bundles", "/data/bundles",
+              "--origin", "${SERINUS_LOG_ORIGIN:-serinus.local/log}", "--key", "/data/log.key",
+              "--note-key", "/data/tessera-note.key", "--backend", "tessera",
+              "--addr", ":8080", "--hosted"]
+    environment:
+      SERINUS_PASSPHRASE: ${SERINUS_PASSPHRASE:?set SERINUS_PASSPHRASE}
+    volumes:
+      - serinus-data:/data
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.web
+    environment:
+      SERINUS_DB: /data/serinus.sqlite3
+      SERINUS_STATIC: /app/web/static
+      SERINUS_HOST: 0.0.0.0
+      SERINUS_PORT: 8000
+      SERINUS_LOG_URL: http://core:8080
+    volumes:
+      - serinus-web:/data
+    depends_on: [core]
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on: [web]
+    restart: unless-stopped
+
+volumes:
+  serinus-data:
+  serinus-web:
+  caddy-data:
+  caddy-config:

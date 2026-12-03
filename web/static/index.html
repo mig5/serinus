@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Serinus — canary transparency</title>
+  <meta name="description" content="Search and verify warrant canaries recorded in tamper-evident transparency logs.">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/">Serinus</a>
+      <span class="tag">canary transparency</span>
+      <span id="net" class="net" aria-live="polite"></span>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <h1>Canaries you can actually check.</h1>
+      <p>Search by organisation, domain, or root fingerprint. Every result is a signed statement with a
+        chain, a freshness anchor, and a transparency-log receipt.</p>
+      <form id="search" class="search" autocomplete="off">
+        <label class="sr" for="q">Search</label>
+        <input id="q" name="q" type="search" placeholder="example.org, Example Org, sha256:…" maxlength="200">
+        <button type="submit">Search</button>
+      </form>
+      <p class="hint">No account. No tracking. Verification happens in your browser.</p>
+    </section>
+
+    <section id="alerts" class="panel" hidden>
+      <h2>Open alerts</h2>
+      <ul id="alert-list" class="alerts"></ul>
+    </section>
+
+    <section id="results" class="panel">
+      <h2>Organisations</h2>
+      <ul id="org-list" class="orgs"></ul>
+      <p id="empty" class="empty" hidden>No organisations indexed yet.</p>
+    </section>
+
+    <section id="detail" class="panel" hidden>
+      <button id="back" class="link" type="button">← back</button>
+      <h2 id="detail-title"></h2>
+      <p id="detail-meta" class="meta"></p>
+      <div id="status-box" class="status-box"></div>
+      <p><button id="verify" class="verify-btn" type="button">Verify latest statement in this browser</button></p>
+      <div id="verify-out" class="verify-out" hidden></div>
+
+      <details id="raw-canary-wrap" class="raw-canary-wrap">
+        <summary>Raw canary (JSON)</summary>
+        <p class="muted">Save the JSON below as <code>bundle.json</code>, then verify it with the Serinus CLI.</p>
+        <pre id="raw-canary" class="raw-canary" aria-live="polite"></pre>
+        <p class="muted">Validation command:</p>
+        <pre class="cli"><code>curl -fsS &lt;bundle-url&gt; -o bundle.json
+serinus verify --bundle bundle.json \
+  --root-pub &lt;org-root.pub.json&gt; \
+  --log-pub &lt;log.pub.json&gt;</code></pre>
+      </details>
+
+      <h3>Statement history</h3>
+      <ol id="history" class="history"></ol>
+    </section>
+
+    <section class="panel explain">
+      <h2>What the badges mean</h2>
+      <dl>
+        <dt><span class="badge valid">valid</span></dt><dd>Signatures, chain, receipt, freshness and cadence all pass.</dd>
+        <dt><span class="badge due_soon">due soon</span></dt><dd>At least 80% of the signed period has elapsed.</dd>
+        <dt><span class="badge overdue">overdue</span></dt><dd>The signed deadline and grace period have passed.</dd>
+        <dt><span class="badge duress">duress</span></dt><dd>The signer declared coercion. Treat with care.</dd>
+        <dt><span class="badge domain_unverified">unverified</span></dt><dd>The domain has not proven control of this root fingerprint.</dd>
+      </dl>
+    </section>
+  </main>
+  <footer class="wrap foot">
+    <span><a href="https://github.com/mig5/serinus">Serinus</a> is an <a href="https://serinus.mig5.net">open specification</a> and <a href="https://github.com/mig5/serinus">reference implementation</a>.</span>
+    <a href="/.well-known/serinus.json">this site's identity</a>
+  </footer>
+  <script src="/verify.bundle.js" defer></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>

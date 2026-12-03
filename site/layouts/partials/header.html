@@ -1,0 +1,9 @@
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/">Serinus</a>
+    <span class="tagline">verifiable warrant canaries</span>
+    <nav aria-label="Main">
+      {{ range .Site.Menus.main }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}
+    </nav>
+  </div>
+</header>

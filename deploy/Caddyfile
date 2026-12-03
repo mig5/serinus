@@ -1,0 +1,10 @@
+# Serinus clearnet entry point.
+# The app sets its own CSP so WEBCAT sees exactly one policy header.
+serinus.example {
+	encode zstd gzip
+	reverse_proxy web:8000
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+}

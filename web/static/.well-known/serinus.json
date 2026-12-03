@@ -1,0 +1,5 @@
+{
+  "schema": "serinus/identity/1",
+  "root_fp": "sha256:REPLACE_WITH_ORG_ROOT_FINGERPRINT",
+  "domain": "serinus.example"
+}

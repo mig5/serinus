@@ -1,0 +1,8 @@
+{{ define "main" }}
+<article class="prose">
+  <p class="kicker">{{ with .Section }}{{ . }}{{ else }}Serinus{{ end }}</p>
+  <h1>{{ .Title }}</h1>
+  {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+  {{ .Content }}
+</article>
+{{ end }}

@@ -1,0 +1,45 @@
+{{ define "main" }}
+<section class="hero">
+  <p class="kicker">Verifiable warrant canaries</p>
+  <h1>Canaries you can actually check.</h1>
+  <p class="lede">Serinus is a signed, hash-chained canary protocol. Organisations publish statements into a transparency log; anyone can verify the signature, the chain, the freshness anchor, and the log receipt.</p>
+  <p class="actions"><a class="button" href="/get-started/">Get started</a> <a class="button secondary" href="/verify/">Verify a canary</a> <a class="button secondary" href="/roles/">Roles and machines</a></p>
+</section>
+
+<section class="grid">
+  <article class="card">
+    <h2>Signed, not just posted</h2>
+    <p>Every statement carries Ed25519 and ML-DSA signatures, a root-signed epoch certificate, and a hash link to the previous statement.</p>
+  </article>
+  <article class="card">
+    <h2>Logged, not just hosted</h2>
+    <p>Tessera/C2SP transparency-log receipts prove inclusion. A pinned log key and signed checkpoint make rollback and split-view detectable.</p>
+  </article>
+  <article class="card">
+    <h2>Fresh, not just dated</h2>
+    <p>A drand beacon and optional Bitcoin anchor bind the statement to a public point in time, and the challenge is recomputed by verifiers.</p>
+  </article>
+  <article class="card">
+    <h2>Coercion is evidence</h2>
+    <p>Duress state, trustee SOS channels, cadence monitoring, and independent witnesses make coercion expensive and visible.</p>
+  </article>
+</section>
+
+<section class="prose narrow">
+  <h2>What a canary looks like</h2>
+  <p>A canary is a canonical JSON statement. This is the shape, with optional fields removed for clarity:</p>
+  {{ highlight `{
+  "schema": "serinus/statement/1",
+  "org": {"id": "example.org", "domain": "example.org", "root_fp": "sha256:…"},
+  "key": {"id": "sha256:…", "role": "epoch", "epoch": 7},
+  "sequence": 48,
+  "previous": "sha256:…",
+  "issued_at": "2026-09-09T06:09:30.000Z",
+  "cadence": {"period_seconds": 2592000, "deadline": "2026-10-09T06:09:30.000Z", "grace_seconds": 259200},
+  "state": "normal",
+  "assertions": {"no_secret_order": true, "no_key_disclosure": true, "no_backdoor": true},
+  "freshness": {"drand": {"round": 123, "randomness": "…"}, "challenge": "…"}
+}` "json" }}
+  <p><a href="/how-it-works/">Read how the pieces fit together →</a></p>
+</section>
+{{ end }}

@@ -1,0 +1,39 @@
+baseURL = "https://serinus.example/"
+title = "Serinus"
+languageCode = "en"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  description = "Signed, chained warrant canaries in a transparency log."
+  repo = "https://github.com/mig5/serinus"
+  version = "0.1.0"
+
+[markup.highlight]
+  style = "monokai"
+  tabWidth = 2
+
+[[menus.main]]
+  name = "How it works"
+  pageRef = "/how-it-works"
+  weight = 10
+[[menus.main]]
+  name = "Roles"
+  pageRef = "/roles"
+  weight = 15
+[[menus.main]]
+  name = "Verify"
+  pageRef = "/verify"
+  weight = 20
+[[menus.main]]
+  name = "Get started"
+  pageRef = "/get-started"
+  weight = 30
+[[menus.main]]
+  name = "Docs"
+  pageRef = "/docs"
+  weight = 40
+[[menus.main]]
+  name = "FAQ"
+  pageRef = "/faq"
+  weight = 50

@@ -1,0 +1,18 @@
+{
+  "roots": {
+    "sha256:REPLACE_WITH_ORG_ROOT_FP": {
+      "role": "root",
+      "epoch": 0,
+      "ed25519_pub": "REPLACE",
+      "ml_dsa_pub": "REPLACE",
+      "ml_dsa_params": "ml-dsa-87"
+    }
+  },
+  "log": {
+    "role": "log",
+    "epoch": 0,
+    "ed25519_pub": "REPLACE",
+    "ml_dsa_pub": "REPLACE",
+    "ml_dsa_params": "ml-dsa-44"
+  }
+}

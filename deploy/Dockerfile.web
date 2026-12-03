@@ -1,0 +1,23 @@
+FROM python:3.13-slim AS deps
+WORKDIR /app/web
+RUN apt-get update \
+ && apt-get -y install --no-install-recommends python3-poetry \
+ && rm -rf /var/lib/apt/lists/*
+# Build the venv with the image's own interpreter (/usr/local/bin/python3), not
+# Debian's /usr/bin/python3 that python3-poetry runs on. Poetry installs into an
+# already-activated venv instead of creating its own under ~/.cache/pypoetry.
+RUN python -m venv /opt/venv
+ENV VIRTUAL_ENV=/opt/venv \
+    PATH=/opt/venv/bin:$PATH
+COPY web/pyproject.toml web/poetry.lock ./
+RUN poetry install --only main --no-interaction --no-root
+
+FROM python:3.13-slim
+WORKDIR /app/web
+COPY --from=deps /opt/venv /opt/venv
+ENV VIRTUAL_ENV=/opt/venv \
+    PATH=/opt/venv/bin:$PATH \
+    SERINUS_STATIC=/app/web/static
+COPY web/ /app/web/
+EXPOSE 8000
+CMD ["python", "-m", "serinus_web"]

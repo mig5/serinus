@@ -1,0 +1,42 @@
+services:
+  core:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.core
+    command: ["log", "serve", "--dir", "/data/log", "--bundles", "/data/bundles",
+              "--origin", "${SERINUS_LOG_ORIGIN:-canary.example.org/log}", "--key", "/data/log.key",
+              "--note-key", "/data/tessera-note.key", "--backend", "tessera",
+              "--addr", ":8080", "--hosted", "--trusted-proxy", "172.28.0.0/24"]
+    environment:
+      SERINUS_PASSPHRASE: ${SERINUS_PASSPHRASE:?set SERINUS_PASSPHRASE}
+    volumes:
+      - ../data:/data
+    ports:
+      - "127.0.0.1:8080:8080"
+    networks: [serinus]
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.web
+    environment:
+      SERINUS_DB: /data/serinus.sqlite3
+      SERINUS_STATIC: /app/web/static
+      SERINUS_HOST: 0.0.0.0
+      SERINUS_PORT: 8000
+      SERINUS_LOG_URL: http://core:8080
+    volumes:
+      - ../data/web:/data
+      - ../data/trusted_roots.json:/data/trusted_roots.json:ro
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on: [core]
+    networks: [serinus]
+    restart: unless-stopped
+
+networks:
+  serinus:
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24

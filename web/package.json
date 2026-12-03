@@ -1,0 +1,13 @@
+{
+  "name": "serinus-web",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "build:verify": "esbuild verify-entry.js --bundle --format=iife --global-name=SerinusVerify --minify --outfile=static/verify.bundle.js"
+  },
+  "devDependencies": {
+    "@noble/curves": "2.0.1",
+    "@noble/post-quantum": "0.7.1",
+    "esbuild": "0.25.0"
+  }
+}
